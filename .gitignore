@@ -206,3 +206,8 @@ pyrightconfig.json
 # End of https://www.toptal.com/developers/gitignore/api/visualstudiocode,python,jupyternotebooks
 
 ./enron-email-dataset
+
+
+# Added by cargo
+
+/target
