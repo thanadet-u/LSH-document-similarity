@@ -15,12 +15,12 @@ fn main() -> Result<(), Box<dyn Error>> {
     println!("Setting up...");
 
     const M_HASHES: usize = 200;
-    const B_BANDS: usize = 20;
+    const B_BANDS: usize = 10;
     const R_ROWS: usize = M_HASHES / B_BANDS;
-    const K_SHINGLE: usize = 3;
+    const K_SHINGLE: usize = 5;
 
-    #[allow(dead_code)]
-    const MAX_BUCKET_SIZE: usize = 1500;
+    // #[allow(dead_code)]
+    // const MAX_BUCKET_SIZE: usize = 1500;
 
 
 
@@ -138,7 +138,30 @@ fn main() -> Result<(), Box<dyn Error>> {
         (p_at_target_s * 100.0).round()
     );
     println!("---------------------------------");
-    println!("Clusters Found: {}", clusters.len());
+
+    let mut cluster_sizes: Vec<usize> = clusters.values().map(|docs| docs.len()).collect();
+    cluster_sizes.sort_unstable_by(|a, b| b.cmp(a)); 
+    
+    println!("\n===== CLUSTER DETAILS =====");
+    println!("Total Clusters: {}", clusters.len());
+    
+    if !cluster_sizes.is_empty() {
+        println!("Largest Cluster Size: {}", cluster_sizes[0]);
+        println!("Smallest Cluster Size: {}", cluster_sizes[cluster_sizes.len() - 1]);
+        
+        let total_docs_in_clusters: usize = cluster_sizes.iter().sum();
+        let avg_cluster_size = total_docs_in_clusters as f64 / clusters.len() as f64;
+        println!("Average Cluster Size: {:.2}", avg_cluster_size);
+        println!("Total Documents in Clusters: {}", total_docs_in_clusters);
+        
+        // Show top 10 largest clusters
+        println!("\nTop 10 Largest Clusters:");
+        for (i, size) in cluster_sizes.iter().take(10).enumerate() {
+            println!("  Cluster #{}: {} documents", i + 1, size);
+        }
+    }
+    
+    println!("---------------------------------");
     println!("Total Time: {:.2}s", tt);
 
     Ok(())
