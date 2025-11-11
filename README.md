@@ -151,20 +151,33 @@ t = (1/10)^{1/20} \approx 0.891
 
 ## 3. Experimental Results
 | Metric | Value |
-|--------|--------|
-| True Positives | 1075 |
+|--------|-------|
+| True Positives | 1,075 |
 | False Positives | 142 |
 | False Negatives | 8 |
-| Precision | 0.88 |
-| Recall | 0.99 |
-| F1 Score | 0.93 |
+| Precision | 88.33% |
+| Recall | 99.26% |
+| F1 Score | 0.9348 |
+| LSH Candidates | 1,217 |
+| Ground Truth Pairs | 1,083 |
+| Avg LSH Similarity | 0.9845 |
+| Collision Rate | 99.44% |
 
-The experiment found 1217 LSH pairs and 1083 true pairs (≥0.9 Jaccard).  
-Almost all true similar pairs were detected (99% recall), with few false matches (88% precision).
 
+
+
+### S-Curve Validation
+| Theoretical Prediction | Expected | Actual |
+|------------------------|----------|--------|
+| Tipping point vs threshold | 0.891 | ≈ 0.90|
+| Recall at s≥0.90 | 60-100% | 99.26% |
+| Precision (steep curve) | High | 88.33% |
+| Avg similarity of LSH pairs | > 0.90 | 0.9845 |
 
 The results closely follow the theoretical S-curve.  
 The observed tipping point also matches the predicted so the LSH setup behaves as expected. 
+
+
 
 ### Result on full data set
 ```
