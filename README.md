@@ -12,7 +12,37 @@ This Python project involves two fundamental topics in data engineering: **findi
    - This is to makes shingling, MinHashing, and LSH faster.
 
 
+## shingling_rs.rs – Text to Shingles
+Creates shingles from text documents.
 
+- **`create_shingle_word`**: Splits text into words, creates k-word shingles, hashes each shingle using xxHash  
+  - Example: `"hello world today"` with k=2 → `{"hello world", "world today"}`
+- **`create_shingle_char`**: Same but for character-level shingles
+- **Purpose**: Convert variable-length text into fixed sets of hash values for similarity comparison
+
+---
+
+## minHashing_rs.rs – Shingles to Signatures
+Compresses shingle sets into compact MinHash signatures.
+
+- **`generate_hash_coeffs`**: Creates random coefficients (a, b) for hash functions
+- **`create_signature`**: Applies m hash functions to shingles, keeps minimum hash per function  
+  - Transforms large shingle sets (~1000s of hashes) → small signatures (m values, e.g., 200)
+- **Purpose**: Efficiently estimate Jaccard similarity without storing full shingle sets
+
+---
+
+## lsh_rs.rs – Finding Similar Documents
+Uses Locality Sensitive Hashing to find similar document pairs/clusters efficiently.
+
+- **`bucket_document`**: Splits signature into b bands, hashes each band, places doc in buckets  
+  - Documents with identical band hashes → likely similar
+- **`find_candidate_pairs`**: Extracts all pairs from buckets (for evaluation/testing)
+- **`find_document_clusters`**: Uses Union-Find to merge documents that collide in any band  
+  - Result: Groups of similar documents (clusters)
+- **Purpose**: Avoid comparing all O(n²) pairs — only check documents that collide in LSH buckets
+
+---
 ## 1.4 Analysis
 ### Testing parameters
 
